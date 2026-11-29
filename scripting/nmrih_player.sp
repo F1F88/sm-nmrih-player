@@ -88,7 +88,11 @@ public void OnPluginStart()
     /* ------- Register Libray ------- */
     RegPluginLibrary("nmrih_player");
 
+#if !defined LOG4SP_HEADER_ONLY
     g_hLogger.Info("[SM] " ... PLUGIN_NAME ... " (" ... PLUGIN_VERSION ... ") initialize complete!");
+#else
+    g_hLogger.Info("[SM] " ... PLUGIN_NAME ... " (" ... PLUGIN_VERSION ... ") (Header Only) initialize complete!");
+#endif
 }
 
 public void OnAllPluginsLoaded()
@@ -113,7 +117,7 @@ public void OnPluginEnd()
     if (LoggerRegistry.IsAvailable())
         LoggerRegistry.Instance().Drop(LOGGER_NAME);
 
-    delete g_hLogger;
+    LoggerCloseAndDelete(g_hLogger);
 }
 
 
