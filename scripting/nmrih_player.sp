@@ -17,7 +17,7 @@
 
 #define PLUGIN_NAME        "Library NMRiH Player"
 #define PLUGIN_DESCRIPTION "Library NMRiH Player"
-#define PLUGIN_VERSION     "1.16.5"
+#define PLUGIN_VERSION     "1.16.6"
 #define LOGGER_NAME        "lib-player"
 
 public Plugin myinfo =
